@@ -104,3 +104,9 @@ scripts/      setup / test / usage / build（含雙擊用的 build-resetter / bu
 `.bat` 檔請保持**純 ASCII**。cmd.exe 用 OEM codepage（繁中機器是 cp950）讀 `.bat`，
 寫中文進去會讓整個腳本解析錯亂（實測踩過）。中文說明放在這份 README、`docs/` 與
 Python 原始碼裡就好。
+
+---
+
+## 授權
+
+[MIT](LICENSE)。著作權人 ClaudeTimerResetter contributors，2026。
