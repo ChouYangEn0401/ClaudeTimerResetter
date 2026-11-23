@@ -1,5 +1,7 @@
 # ClaudeResumer 的 API：每一顆按鈕在哪裡
 
+> 要寫程式接這個專案（輸出欄位、結束碼、呼叫端該負責驗證什麼）→ [integration.md](integration.md)；風險說明 → [../SECURITY.md](../SECURITY.md)。
+
 > 本人（2026-10-08）：畫面上每一個按鈕某種程度上都是一個功能，應該抽成可以被呼叫的介面，
 > 讓 agent 在需要的時刻決定用哪一個去做搶佔或 continue；先把 API 開出來、確認函式在哪裡。
 

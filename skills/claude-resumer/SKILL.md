@@ -37,7 +37,8 @@ gives the same calls as functions returning `Result(code, data, text)` (see `doc
 ## Things that matter
 
 - **Never runs where you are working without asking.** `new` runs in its own git worktree (branch `resume/<id>`)
-  by default; `resume` refuses a dirty working tree unless `--no-require-clean`. Use `job <id>` to see `changes`.
+  by default. `resume` runs in the conversation's own folder and, since v1.5, saves a snapshot of uncommitted files
+  (`refs/resumer/snapshots/...`) before sending instead of refusing a dirty tree. Use `job <id>` to see `changes`.
 - **The request is pinned.** What to run is hashed when the job is created; a job whose stored content was edited
   later is refused at fire time.
 - **Permissions.** `resume` defaults to `--permission-mode inherit`: the mode, model and effort the conversation last

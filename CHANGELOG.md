@@ -1,5 +1,15 @@
 # 更動記錄
 
+## 未發佈
+
+- 加 MIT 授權（`LICENSE`，著作權人 ClaudeTimerResetter contributors）。
+- 文件重整：README 開頭改成「三個功能」表（resetter＋usage／resumer／task_opener：做什麼、危險程度、入口）、
+  補目的與應用範例，版本號對回 v1.5.x。
+- 新增 `docs/integration.md`：給要接這個專案的程式的合約（usage／ping／cli 的 `--json` 欄位、結束碼、花費與破壞性、
+  呼叫端該負責的驗證，以及「只傳固定 continue」的建議用法）。
+- 新增 `SECURITY.md`：回報方式與風險說明。
+- 更正 `skills/claude-resumer/SKILL.md`：v1.5 起 `resume` 不再因工作目錄髒而拒絕（改存快照）。
+
 ## v1.5.2
 
 - 做完傳的那一則**先經 ClawBot 的 Host**（`POST /v1/notify`，只給擁有者，照它的分流表挑 bot）：做完是 `task.done`
