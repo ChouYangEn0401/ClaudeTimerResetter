@@ -1,5 +1,7 @@
 # ClaudeResumer 命令列版（CLI）
 
+> 要寫程式接這個專案（輸出欄位、結束碼、呼叫端該負責驗證什麼）→ [integration.md](integration.md)；風險說明 → [../SECURITY.md](../SECURITY.md)。
+
 ClaudeResumer 的視窗版要「保持開著才會準時送」；命令列版把排程交給 Windows 工作排程器，**任何程式都能叫**：
 你在 cmd 裡、ClawBot（Telegram／本機畫面）、別的專案的 agent 都用同一套指令。給 agent 讀的精簡版在
 [skills/claude-resumer/SKILL.md](../skills/claude-resumer/SKILL.md)；Python 程式直接 `from claude_timer import api`，
