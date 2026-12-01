@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """ping.py — 讓「重置時鐘」開始跑，順便回報現在 Claude 能不能用。
 
-這支不是無腦打一次 API。它先花 0 元查一次用量，再決定要不要花那 $0.00025：
+這支不是無腦打一次 API。它先花 0 元查一次用量，再決定要不要花那一次（約 $0.03）：
 
     5 小時視窗還沒開（resets_at 是 null）  → 打，打下去重置時鐘才會開始跑
     再 15 分鐘內就要重置                    → 原地等它重置，時間到再確認一次才打
@@ -18,9 +18,10 @@
   權限      manual（工具全關，這裡只是明確表態不自動放行）
   session   不保存（persist=False）→ 不重送歷史
   提示      系統提示跟提問都壓到最短，逼模型只回一個字 "k"
-  預算      單次上限 $0.02，超過直接中止
+  預算      單次上限 $0.10，超過直接中止（為什麼不是 0.02 見 BUDGET_USD 旁的註解）
+  其他      不載技能、不載 MCP（工作目錄照舊：試過改到暫存資料夾反而多讀上層的東西、貴一倍）
 
-有打的話一次大約 $0.00025、4~7 秒。
+有打的話一次大約 $0.03（大部分是 claude CLI 自己帶的全域 CLAUDE.md／記憶寫進快取）、4~7 秒。
 
 用法：
     scripts\\test.bat                （或）  .venv\\Scripts\\python -m claude_timer.core.ping
@@ -46,7 +47,13 @@ from . import usage as usage_mod
 os.environ.setdefault("MAX_THINKING_TOKENS", "0")
 
 MODEL = "claude-haiku-4-5-20251001"   # 最便宜的一檔；換 "haiku" 則跟隨官方最新 haiku
-BUDGET_USD = 0.02
+# 單次上限。2026-12-01 起從 0.02 調到 0.10：claude CLI 每次都會帶上使用者的全域 CLAUDE.md、自動記憶
+# （這台約 1.4 萬 token，關不掉；--bare 會關但只能用 API key、訂閱不能用），光是寫進快取就要 ~US$0.03，
+# 0.02 的上限讓 claude 以 error_max_budget_usd 結束，2026-11-14 起斷斷續續、11-26 起每一次都「呼叫失敗」。
+# 訂閱帳號這裡的金額只是換算額度，不是真的付錢；上限只是防止意外變成大額呼叫。
+BUDGET_USD = 0.10
+# 能省的先省：不載技能／slash 指令、不載任何 MCP 伺服器（--strict-mcp-config 且不給 --mcp-config）
+EXTRA_ARGS = ["--disable-slash-commands", "--strict-mcp-config"]
 
 # 費用幾乎全在 output token（haiku 的 output 單價是 input 的 5 倍），所以重點是讓
 # 模型「別多話」。原本的 "hi" 換來一整句寒暄（23 個 output token）；改成下面
@@ -95,6 +102,7 @@ def run_probe(budget_usd: float = BUDGET_USD) -> dict:
             persist=False,                # 不留 session、不重送歷史
             max_budget_usd=budget_usd,
             timeout=90,
+            extra_args=EXTRA_ARGS,
         )
     except ClaudeNotFoundError as e:
         return {"ok": False, "exit_code": EXIT_NO_BIN,
@@ -104,7 +112,8 @@ def run_probe(budget_usd: float = BUDGET_USD) -> dict:
                 "reason": "未登入或認證失敗（請執行 claude 登入）", "detail": str(e)}
     except ClaudeError as e:
         return {"ok": False, "exit_code": EXIT_FAIL,
-                "reason": "呼叫失敗（額度用完 / 逾時 / 模型錯誤）", "detail": str(e)}
+                "reason": "呼叫失敗（額度用完 / 逾時 / 模型錯誤 / 超過單次上限 "
+                          f"US${budget_usd:g}）", "detail": str(e)}
 
     elapsed = time.time() - t0
     return {
@@ -121,7 +130,7 @@ def run_probe(budget_usd: float = BUDGET_USD) -> dict:
 def decide(quota: dict, near_seconds: int = NEAR_RESET_SECONDS) -> dict:
     """看用量決定這次該做什麼：refresh（打）/ wait（等）/ skip（不打）。
 
-    查不到用量時一律回 refresh：寧可多花 $0.00025，也不要因為讀不到狀態就漏掉
+    查不到用量時一律回 refresh：寧可多花一次（約 $0.03），也不要因為讀不到狀態就漏掉
     一次該做的刷新——這支工具存在的意義就是那次刷新。
     """
     if not quota["ok"]:

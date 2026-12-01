@@ -1,5 +1,14 @@
 # 更動記錄
 
+## v1.5.3
+
+- **修：Claude Token Refresh（`scripts	est.bat`）每次都「呼叫失敗」**。原因是單次上限 `BUDGET_USD = 0.02` 不夠：
+  claude CLI 每次都會帶上使用者的全域 CLAUDE.md 與自動記憶（約 1.4 萬 token，`--bare` 才關得掉，但它只能用 API key），
+  光寫進快取就要 ~US$0.03，claude 以 `error_max_budget_usd` 結束。2026-11-14 起斷斷續續、11-26 起每一次都失敗。
+- 上限改成 US$0.10（實測一次 ~US$0.03，留三倍餘裕；訂閱帳號這裡的金額只是換算額度）。
+- 探針多帶 `--disable-slash-commands --strict-mcp-config`：不載技能、不載 MCP 伺服器。
+- 失敗訊息多寫一個可能原因「超過單次上限 US$…」；新增 `tests/test_ping.py`（離線）。
+
 ## v1.5.2
 
 - 做完傳的那一則**先經 ClawBot 的 Host**（`POST /v1/notify`，只給擁有者，照它的分流表挑 bot）：做完是 `task.done`
