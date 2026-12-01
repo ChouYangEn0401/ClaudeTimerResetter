@@ -84,9 +84,9 @@ def run_probe(budget_usd: float = BUDGET_USD) -> dict:
         return {
             "ok": False,
             "exit_code": EXIT_ARGS,
-            "reason": "套件沒裝好：請 pip install "
-                      "https://github.com/ChouYangEn0401/ClaudeLogin/releases/download/"
-                      "v0.2.0/claude_subscription-0.2.0-py3-none-any.whl",
+            # 版本只寫在 requirements.txt 一個地方，這裡不再抄網址（抄了就會跟著舊版留下來）
+            "reason": "套件沒裝好：請先跑 scripts\\setup.bat"
+                      "（等於 pip install -r requirements.txt，ClaudeLogin 的版本釘在那裡）",
             "detail": str(e),
         }
 

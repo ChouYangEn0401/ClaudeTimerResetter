@@ -1,0 +1,44 @@
+{
+  "schema": "verifylist/1",
+  "items": [
+    {
+      "id": "unit-tests-all",
+      "what": "全部離線單元測試（假的 claude，不花額度）",
+      "run": [".venv/Scripts/python.exe", "-m", "unittest", "discover", "-s", "tests"],
+      "cwd": ".",
+      "env": {"PYTHONIOENCODING": "utf-8"},
+      "expect": "exit 0",
+      "needs": ["windows"],
+      "since": "2026-12-01",
+      "status": "pass",
+      "last_run": "2026-12-01",
+      "last_result": "55 tests OK（claude_subscription 0.5.1）"
+    },
+    {
+      "id": "claude-subscription-version",
+      "what": "venv 裝的 claude_subscription 是 requirements.txt 釘的 0.5.1",
+      "run": [".venv/Scripts/python.exe", "-c", "import claude_subscription as c; assert c.__version__ == '0.5.1', c.__version__"],
+      "cwd": ".",
+      "env": {},
+      "expect": "exit 0",
+      "needs": ["windows"],
+      "since": "2026-12-01",
+      "status": "pass",
+      "last_run": "2026-12-01",
+      "last_result": "0.5.1"
+    },
+    {
+      "id": "ping-probe-contract",
+      "what": "ping 傳給 ask() 的參數新版收得下、每種錯誤對到原本的結束碼（離線）",
+      "run": [".venv/Scripts/python.exe", "-m", "unittest", "discover", "-s", "tests", "-p", "test_ping_subscription.py"],
+      "cwd": ".",
+      "env": {"PYTHONIOENCODING": "utf-8"},
+      "expect": "exit 0",
+      "needs": ["windows"],
+      "since": "2026-12-01",
+      "status": "pass",
+      "last_run": "2026-12-01",
+      "last_result": "2 tests OK"
+    }
+  ]
+}
