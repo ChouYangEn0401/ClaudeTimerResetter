@@ -1,5 +1,15 @@
 # 更動記錄
 
+## 未發佈
+
+- 相依套件 ClaudeLogin（`claude_subscription`）從 0.2.0 升到 **0.5.1**（`requirements.txt`；已經裝過的重跑 `scripts\setup.bat`）。
+  用到的介面（`ask()` 的參數（含 v1.5.3 加的 `extra_args`）、`find_claude_binary()`、`ClaudeError`／`ClaudeAuthError`／`ClaudeNotFoundError`、`r.text`／`r.cost_usd`）
+  新版都照舊，程式不用改寫法。順帶拿到的：從視窗版（沒有主控台的程式）呼叫時不再閃出 claude 的主控台視窗（0.3.2）。
+  額度用完（`ClaudeUsageLimitError`）與逾時（`ClaudeTimeoutError`）在新版是 `ClaudeError` 的子類別，照舊對到結束碼 1。
+- CLI 的指令、旗標、`--json` 格式、結束碼都沒變。
+- 套件沒裝好時的提示改成叫你跑 `scripts\setup.bat`，不再抄一份 wheel 網址（版本只釘在 `requirements.txt`）。
+- 新增 `tests/test_ping_subscription.py`（離線，用真的套件、只把呼叫換成假的）：確認我們傳給 `ask()` 的參數新版收得下、每一種錯誤都對到原本的結束碼。
+
 ## v1.5.3
 
 - **修：Claude Token Refresh（`scripts	est.bat`）每次都「呼叫失敗」**。原因是單次上限 `BUDGET_USD = 0.02` 不夠：
