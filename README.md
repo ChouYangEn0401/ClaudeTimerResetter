@@ -29,7 +29,7 @@
 ### 只想用 → 拿 exe
 
 ```bat
-git clone https://github.com/ChouYangEn0401/ClaudeTimerResetter.git
+git clone https://github.com/ChouYangEn/ClaudeTimerResetter.git
 cd ClaudeTimerResetter
 scripts\build.bat
 ```
