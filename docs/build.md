@@ -8,7 +8,7 @@ Windows、Python 3.10 以上、`py` 指令叫得到。就這兩個——不需�
 ## 建 exe
 
 ```bat
-git clone https://github.com/ChouYangEn0401/ClaudeTimerResetter.git
+git clone https://github.com/ChouYangEn/ClaudeTimerResetter.git
 cd ClaudeTimerResetter
 scripts\build.bat
 ```
